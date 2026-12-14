@@ -78,7 +78,7 @@
         <h2 id="habitTitle" style="font-size: 18px;">習慣名</h2>
         <div class="month-picker">
           <span onclick="changeMonth(-1)" style="cursor:pointer; padding: 0 4px;">◀</span>
-          <span id="currentMonthLabel">2026年10月</span>
+          <span id="currentMonthLabel">年月</span>
           <span onclick="changeMonth(1)" style="cursor:pointer; padding: 0 4px;">▶</span>
         </div>
       </div>
@@ -145,7 +145,10 @@
   ];
 
   let currentHabitIndex = 0;
-  let currentDate = new Date(2026, 9, 1);
+  
+  // 起動時の日時（アクセスした当月の1日）を自動設定
+  const today = new Date();
+  let currentDate = new Date(today.getFullYear(), today.getMonth(), 1);
 
   // 習慣設定の読み出し＆保存
   function getHabits() {
@@ -354,7 +357,6 @@
 
     setHabits(newHabits);
 
-    // トースト通知
     const toast = document.getElementById('settingsToast');
     toast.style.display = 'block';
     setTimeout(() => { toast.style.display = 'none'; }, 2000);
